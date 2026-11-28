@@ -1,6 +1,6 @@
 # 0004: Tag URL
 
-Status: **proposed** (2026-11-15)
+Status: **accepted** (2026-11-15)
 
 Expands on the tag URL in [0001](0001-url-namespace.md): the constraints, the numbers and the trade-offs behind it.
 

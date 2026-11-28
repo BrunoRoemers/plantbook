@@ -10,9 +10,9 @@ export function generateTagSecret(length = SECRET_LENGTH): string {
   return Array.from({ length }, () => BASE36[randomInt(BASE36.length)]).join('')
 }
 
-/** What we store for a tag: its secret is high-entropy, so a plain SHA-256 is enough. */
+/** What we store for a tag: its secret is high-entropy, so a plain SHA-256 is enough. Case-insensitive. */
 export function hashTagSecret(secret: string): string {
-  return createHash('sha256').update(secret).digest('hex')
+  return createHash('sha256').update(secret.toUpperCase()).digest('hex')
 }
 
 /**
@@ -22,4 +22,11 @@ export function hashTagSecret(secret: string): string {
 export function generateUnsafeSecret(n: number, length = SECRET_LENGTH): string {
   const hash = createHash('sha256').update(`plantbook-unsafe-tag:${n}`).digest('hex')
   return BigInt(`0x${hash}`).toString(36).toUpperCase().slice(0, length)
+}
+
+/**
+ * Check if a secret is valid.
+ */
+export function isTagSecret(secret: string): boolean {
+  return new RegExp(`^[0-9a-z]{${SECRET_LENGTH}}$`, 'i').test(secret)
 }
