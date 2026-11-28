@@ -15,8 +15,6 @@ We follow Matt Pocock's skills (`mattpocock-skills` plugin). Not sure which skil
 4. `/retro` after a build, to improve this setup.
 
 ## Rules
-- Build what the spec says. New ideas go in the spec's "Later" section, not into the code.
-- Ask when a spec is ambiguous instead of guessing.
 - Mobile-first: tags get scanned outside, on any phone.
 - No account required for anything a tag holder does.
 
