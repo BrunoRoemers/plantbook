@@ -4,7 +4,8 @@ PlantBook connects gardeners through the plants they grow and give away: QR tags
 
 ## Docs
 - `docs/ideas/`: raw input from Bruno. Read, never rewrite.
-- `docs/domain-model.md`: vocabulary and data model. Use its terms in code, UI copy and URLs.
+- `GLOSSARY.md`: domain vocabulary. Use its terms in code, UI copy and URLs.
+- `docs/domain-model.md`: data model. Where its vocabulary differs from `GLOSSARY.md`, the glossary wins.
 - `docs/adr/NNNN-*.md`: choices that are costly to reverse.
 
 ## Workflow
@@ -22,6 +23,20 @@ We follow Matt Pocock's skills (`mattpocock-skills` plugin). Not sure which skil
 - `npm run dev`: http://localhost:3000
 - `npm run check`: typecheck + lint + Vitest
 - `npm run test:e2e`: Playwright tests in `e2e/` at iPhone 13 size (starts the dev server if needed)
+
+## Agent skills
+
+### Issue tracker
+
+Local markdown under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default roles, written as a `Status:` line in each issue file. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` at the repo root + `docs/adr/`. See `docs/agents/domain.md`.
 
 ## Next.js
 @../AGENTS.md
