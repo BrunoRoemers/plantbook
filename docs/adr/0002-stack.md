@@ -1,4 +1,4 @@
-# 002: Stack
+# 0002: Stack
 
 Status: **accepted** (2026-11-12)
 

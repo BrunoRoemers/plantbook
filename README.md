@@ -2,7 +2,7 @@
 
 PlantBook connects gardeners through the plants they grow and give away: QR tags on spots, plant timelines, gifting.
 
-How we work, commands and conventions: [`.claude/CLAUDE.md`](CLAUDE.md). Domain model, decisions and specs: [`docs/`](docs/).
+How we work, commands and conventions: [`.claude/CLAUDE.md`](CLAUDE.md). Domain model, ADRs and ideas: [`docs/`](docs/).
 
 ```bash
 npm install

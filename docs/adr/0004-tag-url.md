@@ -1,8 +1,8 @@
-# 004: Tag URL
+# 0004: Tag URL
 
 Status: **proposed** (2026-11-15)
 
-Expands on the tag URL in [001](001-url-namespace.md): the constraints, the numbers and the trade-offs behind it.
+Expands on the tag URL in [0001](0001-url-namespace.md): the constraints, the numbers and the trade-offs behind it.
 
 Tags get printed as small as 2 x 2 cm, stuck on uneven surfaces (our 7 x 7 cm pots have vertical ridges) and scanned outside by any phone: an iPhone 13 reads everything instantly, a Samsung SM-G525 fails on denser codes. A scan should open the spot in a single page load, with no flash of a loading page, and reading must work without JavaScript. Once printed, a tag's URL can never change.
 
@@ -25,7 +25,7 @@ HTTPS://PB.POD.BRUSSELS/T/Q7VD2KXO9LMZA1RTYP3FWG8H
 2. Looks up the tag by `sha256(secret)`, sets the edit-grant cookie and redirects to the tag's spot, or to the "what is this tag for?" flow if it isn't attached.
 3. Responds with `Referrer-Policy: no-referrer` and `Cache-Control: no-store`. After the redirect the address bar shows the spot's URL, so that's what people copy and share.
 
-Tag URLs are exempt from 001's redirect to lowercase: the server handles them in any case.
+Tag URLs are exempt from 0001's redirect to lowercase: the server handles them in any case.
 
 ## Secrets
 
@@ -42,7 +42,7 @@ Measured with `qrcode`, at H, 2 x 2 cm:
 
 | QR content | Bits | Version | Module |
 |---|---|---|---|
-| `https://plantbook.pod.brussels/t#` + 22 base64url (001 before this revision) | 128 | 6 | 0.44 mm |
+| `https://plantbook.pod.brussels/t#` + 22 base64url (0001 before this revision) | 128 | 6 | 0.44 mm |
 | `HTTPS://PB.POD.BRUSSELS/T#` + 22 base64url | 128 | 5 | 0.49 mm |
 | `HTTPS://PB.POD.BRUSSELS/T#` + 30 digits | 99 | 4 | 0.54 mm |
 | `HTTPS://PB.POD.BRUSSELS/T/` + 35 digits | 116 | 4 | 0.54 mm |
@@ -55,7 +55,7 @@ Lowercase `https://plantbook.pod.brussels/t/` leaves room for about one char at 
 
 ## Rejected
 
-- **Secret in the fragment** (001's first version). Needs JavaScript and a loading page that flashes on every scan; `#` costs a byte segment.
+- **Secret in the fragment** (0001's first version). Needs JavaScript and a loading page that flashes on every scan; `#` costs a byte segment.
 - **Public tag ID + shorter secret** (`/T/<id>#<secret>`). Looking up by ID allows a salted Argon2id hash and per-tag throttling, so 60 bits would do. Comparable QR size, but much more machinery, and every guess costs us an Argon2id hash.
 - **Signed tokens** (`HMAC(key, tag_id)`). Nothing to store, but a leaked key compromises every printed tag and a single tag can't be revoked.
 - **A bigger alphabet.** Adding `$*+-.:` (base41) gains 4.5 bits, but scanners and URL normalisation may mangle punctuation.

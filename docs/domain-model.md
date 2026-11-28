@@ -1,6 +1,6 @@
 # Domain Model
 
-Status: **draft**. Sources: [concept sketch](ideas/2026-11-05-plantbook-concept.jpg), [idea dump](ideas/2026-11-06-dump.md). URLs: [decision 001](decisions/001-url-namespace.md).
+Status: **draft**. Sources: [concept sketch](ideas/2026-11-05-plantbook-concept.jpg), [idea dump](ideas/2026-11-06-dump.md). URLs: [ADR 0001](adr/0001-url-namespace.md).
 
 ## Vocabulary
 
@@ -12,7 +12,7 @@ Where possible, the word the gardener sees and the name in the code are the same
 | **Spot** | `spot` | Whatever a tag is attached to: the unit that makes sense to the gardener. A tray, pot, egg carton, planter, a row in the vegetable plot, the place next to the rhubarb. Free-form `kind` + `name`. |
 | **Plant** / **Plants** | `plant` | One or more plants of the same kind that share a history from some point on: "12 Yellow Pear tomatoes", "the rhubarb". Has an optional, approximate `quantity`. |
 | **Note** | `note` | Text and/or photos on a timeline, about one or more plants. |
-| **Gardener** | `user` | Anyone who writes. Starts anonymous (per browser); an email makes it last. See [decision 003](decisions/003-identity.md). |
+| **Gardener** | `user` | Anyone who writes. Starts anonymous (per browser); an email makes it last. See [ADR 0003](adr/0003-identity.md). |
 | *(tagged)* | `spot_tag` row | Tag is on a spot, from when to when. |
 | *"in this tray since …"* | `plant_spot` row | Plant lives in a spot, from when to when. |
 | **Caretaker** / *"cared for by"* | `plant_user` row | User looks after a plant, from when to when. |

@@ -5,14 +5,14 @@ PlantBook connects gardeners through the plants they grow and give away: QR tags
 ## Docs
 - `docs/ideas/`: raw input from Bruno. Read, never rewrite.
 - `docs/domain-model.md`: vocabulary and data model. Use its terms in code, UI copy and URLs.
-- `docs/decisions/NNN-*.md`: choices that are costly to reverse.
-- `docs/specs/NNN-*.md`: one feature each.
+- `docs/adr/NNNN-*.md`: choices that are costly to reverse.
 
-## Workflow: idea → tested
-1. **Scope.** `/spec` drafts a spec. Stop until Bruno sets it to `ready`.
-2. **Decide.** If the spec forces a hard-to-reverse choice, propose a decision record first.
-3. **Build.** `/implement NNN`: branch, tests first, code, check.
-4. **Close.** Acceptance criteria ticked, docs updated, spec `done`.
+## Workflow
+We follow Matt Pocock's skills (`mattpocock-skills` plugin). Not sure which skill fits? Run `/ask-matt`.
+1. `/grill-with-docs` sharpens an idea and records ADRs as it goes. When a question needs running code to answer, detour through `/prototype`.
+2. `/to-spec`, then `/to-tickets` if the build takes more than one session.
+3. `/implement` per ticket: it drives `/tdd` and ends with `/code-review`. `/clear` between tickets.
+4. `/retro` after a build, to improve this setup.
 
 ## Rules
 - Build what the spec says. New ideas go in the spec's "Later" section, not into the code.
