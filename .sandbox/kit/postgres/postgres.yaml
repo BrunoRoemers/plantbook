@@ -6,3 +6,15 @@ args:
   postgres:
     default: "18"
     buildArg: PG_MAJOR
+
+capabilities:
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      # Runs every boot, so each line must be safe to re-run.
+      startup:
+        - description: Start postgres with the plantbook databases
+          command: |
+            export PGDATA=$HOME/.pgdata PGHOST=localhost PGUSER=plantbook
+            [ -d "$PGDATA" ] || initdb -U plantbook
+            pg_ctl status || pg_ctl -l "$PGDATA/log" -o "-c unix_socket_directories=''" start
+            for db in plantbook plantbook_test; do psql -d $db -c '' 2>/dev/null || createdb $db; done
