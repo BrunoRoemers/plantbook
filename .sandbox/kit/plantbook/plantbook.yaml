@@ -1,0 +1,15 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+
+args:
+  workspace:
+    required: true
+
+capabilities:
+  - type: com.docker.sandbox/volume@1
+    config:
+      path: ${{ kit.args.workspace }}/node_modules
+  - type: com.docker.sandbox/volume@1
+    config:
+      path: ${{ kit.args.workspace }}/.next

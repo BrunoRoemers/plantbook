@@ -1,0 +1,10 @@
+# Run from the host: `sbx env run`.
+schemaVersion: "1"
+name: plantbook-env
+agent: claude
+workspace: .
+
+kits:
+  - source: ./.sandbox/kit/plantbook
+    args:
+      workspace: ${{ env.fileDir }}
