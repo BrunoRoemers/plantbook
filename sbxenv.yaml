@@ -5,6 +5,6 @@ agent: claude
 workspace: .
 
 kits:
-  - source: ./.sandbox/kit/plantbook
+  - source: ./.sandbox/kit/node
     args:
       workspace: ${{ env.fileDir }}
