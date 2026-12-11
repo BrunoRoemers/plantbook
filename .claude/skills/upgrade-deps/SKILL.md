@@ -1,6 +1,7 @@
 ---
 name: upgrade-deps
 description: Upgrade npm dependencies, clear vulnerability warnings that matter, and prove the app still works. Use when asked to upgrade packages, update dependencies, or fix npm audit warnings.
+disable-model-invocation: true
 ---
 
 Goal: no advisories in code that runs in production; ideally every package at its latest version.
