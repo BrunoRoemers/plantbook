@@ -1,0 +1,8 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+
+args:
+  postgres:
+    default: "18"
+    buildArg: PG_MAJOR

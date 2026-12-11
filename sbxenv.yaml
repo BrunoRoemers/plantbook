@@ -9,3 +9,4 @@ kits:
     args:
       workspace: ${{ env.fileDir }}
   - source: ./.sandbox/kit/node
+  - source: ./.sandbox/kit/postgres
