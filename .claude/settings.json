@@ -14,5 +14,10 @@
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "sh \"${CLAUDE_PROJECT_DIR:-.}\"/.claude/statusline-usage.sh",
+    "refreshInterval": 60
   }
 }
