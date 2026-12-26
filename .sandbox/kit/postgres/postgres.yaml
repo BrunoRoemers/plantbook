@@ -13,6 +13,7 @@ capabilities:
       # Runs every boot, so each line must be safe to re-run.
       startup:
         - description: Start postgres with the plantbook databases
+          # TODO avoid hardcoded user and db + is a single test db really the way to go?
           command: |
             export PGDATA=$HOME/.pgdata PGHOST=localhost PGUSER=plantbook
             [ -d "$PGDATA" ] || initdb -U plantbook
