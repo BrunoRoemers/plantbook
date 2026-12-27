@@ -1,0 +1,9 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+
+args:
+  # Must match @playwright/test in package.json: each version only launches its own Chromium build.
+  playwright:
+    default: "1.65.1"
+    buildArg: PLAYWRIGHT_VERSION
