@@ -10,3 +10,4 @@ kits:
       workspace: ${{ env.fileDir }}
   - source: ./.sandbox/kit/node
   - source: ./.sandbox/kit/postgres
+  - source: ./.sandbox/kit/playwright

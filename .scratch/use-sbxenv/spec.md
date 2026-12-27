@@ -1,5 +1,7 @@
 # Sandbox kit
 
+Status: done
+
 Moving sandbox setup from a `setup.sh` that ran every session (retired, git-ignored copy in `local/sandbox-bak/`) to `sbxenv.yaml` + one kit per tool in `.sandbox/kit/` (built once, baked in). `sbx env` is experimental, so treat all of this as a hypothesis.
 
 ## Rules
@@ -19,21 +21,12 @@ Moving sandbox setup from a `setup.sh` that ran every session (retired, git-igno
 | Node matches `engines` | Done, proven | Official tarball in the `node` kit, plus `libatomic1` (the sandbox lacks it). Version is pinned in the kit and in `package.json` |
 | Dependencies installed | Done | Left to the agent (`npm ci`), no hook |
 | Postgres 18 with dev and test DBs | Done, proven | `postgres` kit, `npm run check` passes.|
-| Playwright Chromium launches | Open | Next up, nothing in the kits yet |
-| Ready from the first session | Partly | Node and Postgres are. Chromium is still missing |
+| Playwright Chromium launches | Done, proven | `playwright` kit ships the headless shell and its system libraries, `npm run test:e2e` passes. Version is pinned in the kit and in `package.json` |
+| Ready from the first session | Done | Node, Postgres and Chromium are baked in. `npm ci` is left to the agent |
 | Config in the repo, agent can't change what runs on the host | Done | `sbxenv.yaml` at the repo root is mounted read-only. The kit folder is still writable by the agent, reviewing its diff before recreating is enough for now |
 | Sandbox only | Done | Kits only apply inside the sandbox |
 
 Host prerequisite found along the way: Docker Desktop needs the containerd image store (or a `docker-container` buildx builder) to build local kits.
-
-## Next steps
-
-Run each in a fresh `plantbook-env` with `setup.sh` disabled. Stop at the first failure and make that the next slice.
-
-1. `npm ci`: decide whether dependencies are the agent's job or a startup hook.
-2. `npm run check`: likely fails on Postgres. Bake in Postgres 18, create the DBs in an `install` hook, start it in a `startup` hook.
-3. `npm run test:e2e`: bake in Chromium pinned to the Playwright version in `package.json`. The published `sbx/playwright` mixin is 1.61.1 and we're on 1.65.1.
-4. Once all three pass, decide what's left of `setup.sh` (delete it or keep a check) and update `.claude/rules/sandbox/setup.md`.
 
 ## Docs
 
