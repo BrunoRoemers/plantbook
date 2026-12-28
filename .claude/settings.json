@@ -8,5 +8,9 @@
     "type": "command",
     "command": "sh \"${CLAUDE_PROJECT_DIR:-.}\"/.claude/statusline-usage.sh",
     "refreshInterval": 60
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
   }
 }
